@@ -34,7 +34,7 @@ final class SaverLiveModel: ObservableObject {
     @Published var artwork: NSImage?
     @Published var blurredBackdrop: NSImage?
 
-    private let sharedDir = URL(fileURLWithPath: "/Users/Shared/Aura", isDirectory: true)
+    private let sharedDir = URL(fileURLWithPath: "/Users/Shared/AuraNotch", isDirectory: true)
     private var lastStateModDate: Date?
     private var lastArtModDate: Date?
     private var lastBgModDate: Date?
@@ -166,7 +166,7 @@ final class SaverLiveModel: ObservableObject {
     }
 }
 
-private struct AuraScreenSaverRootView: View {
+private struct AuraNotchScreenSaverRootView: View {
     @ObservedObject var model: SaverLiveModel
     let isPreview: Bool
 
@@ -355,10 +355,10 @@ private struct AuraScreenSaverRootView: View {
     }
 }
 
-@objc(AuraScreenSaverView)
-final class AuraScreenSaverView: ScreenSaverView {
+@objc(AuraNotchScreenSaverView)
+final class AuraNotchScreenSaverView: ScreenSaverView {
     private let model = SaverLiveModel()
-    private var hostingView: NSHostingView<AuraScreenSaverRootView>?
+    private var hostingView: NSHostingView<AuraNotchScreenSaverRootView>?
 
     override init?(frame: NSRect, isPreview: Bool) {
         super.init(frame: frame, isPreview: isPreview)
@@ -376,7 +376,7 @@ final class AuraScreenSaverView: ScreenSaverView {
         wantsLayer = true
         layer?.backgroundColor = NSColor.black.cgColor
 
-        let root = AuraScreenSaverRootView(model: model, isPreview: isPreview)
+        let root = AuraNotchScreenSaverRootView(model: model, isPreview: isPreview)
         let hosting = NSHostingView(rootView: root)
         hosting.frame = bounds
         hosting.autoresizingMask = [.width, .height]

@@ -1,13 +1,13 @@
 import Foundation
 import ServiceManagement
 
-/// Manages auto-launching Aura on macOS reboot and login.
+/// Manages auto-launching AuraNotch on macOS reboot and login.
 /// Uses Apple's native `SMAppService.mainApp` first (System Settings -> Login Items)
 /// and falls back cleanly to a user LaunchAgent plist (`~/Library/LaunchAgents/`)
 /// when running an ad-hoc / unsigned local build.
 final class LaunchAtLoginManager {
-    private static let preferenceKey = "aura.launchAtLoginEnabled"
-    private static let agentLabel = "com.custom.Aura"
+    private static let preferenceKey = "auranotch.launchAtLoginEnabled"
+    private static let agentLabel = "com.custom.AuraNotch"
 
     private var launchAgentURL: URL {
         FileManager.default.homeDirectoryForCurrentUser

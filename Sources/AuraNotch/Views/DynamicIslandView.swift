@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Aura's Dynamic Island shape: concave top shoulders hugging the top bezel
+/// AuraNotch's Dynamic Island shape: concave top shoulders hugging the top bezel
 /// and smooth rounded bottom corners.
 struct NotchShape: Shape {
     var topCornerRadius: CGFloat

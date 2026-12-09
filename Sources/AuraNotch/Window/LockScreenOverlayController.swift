@@ -37,7 +37,7 @@ private final class PassThroughLockHostView: NSView {
     }
 }
 
-/// Manages Aura's single-window Apple-style hero morph Lock Screen experience via private
+/// Manages AuraNotch's single-window Apple-style hero morph Lock Screen experience via private
 /// SkyLight WindowServer space injection:
 ///
 /// - One persistent full-screen transparent `NSPanel` on the primary display stays injected in
@@ -46,7 +46,7 @@ private final class PassThroughLockHostView: NSView {
 ///   the same SwiftUI view hierarchy with a shared `@Namespace`, expanding and collapsing run as
 ///   a continuous, interruptible 120fps `matchedGeometryEffect` spring morph with zero window swaps.
 final class LockScreenOverlayController: NSObject, ObservableObject {
-    private static let enabledKey = "aura.lockScreenControlsEnabled"
+    private static let enabledKey = "auranotch.lockScreenControlsEnabled"
 
     enum Stage {
         case hidden

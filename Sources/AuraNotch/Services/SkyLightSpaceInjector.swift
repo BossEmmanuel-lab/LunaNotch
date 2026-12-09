@@ -5,7 +5,7 @@ import Foundation
 
 /// Interfaces with macOS's private `SkyLight.framework` (WindowServer) via dynamic `dlopen`/`dlsym`
 /// to create an unmanaged high-level space at `kSLSSpaceAbsoluteLevelNotificationCenterAtScreenLock` (400)
-/// and inject Aura's interactive lock-screen windows directly above `loginwindow`'s password screen.
+/// and inject AuraNotch's interactive lock-screen windows directly above `loginwindow`'s password screen.
 ///
 /// Key properties:
 /// - Zero link-time dependency on private frameworks (loads dynamically at runtime).

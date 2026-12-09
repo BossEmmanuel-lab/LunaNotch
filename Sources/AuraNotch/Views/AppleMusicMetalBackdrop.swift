@@ -230,7 +230,7 @@ struct AppleMusicMetalBackdrop: NSViewRepresentable {
                 desc.colorAttachments[0].pixelFormat = mtkView.colorPixelFormat
                 self.pipelineState = try device.makeRenderPipelineState(descriptor: desc)
             } catch {
-                fputs("Aura Metal shader compile error: \(error)\n", stderr)
+                fputs("AuraNotch Metal shader compile error: \(error)\n", stderr)
             }
 
             let sampDesc = MTLSamplerDescriptor()

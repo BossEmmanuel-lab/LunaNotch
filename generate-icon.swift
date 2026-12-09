@@ -2,7 +2,7 @@ import AppKit
 import CoreGraphics
 import Foundation
 
-func renderAuraIcon(size: CGFloat) -> CGImage? {
+func renderAuraNotchIcon(size: CGFloat) -> CGImage? {
     let width = Int(size)
     let height = Int(size)
     let colorSpace = CGColorSpaceCreateDeviceRGB()
@@ -224,7 +224,7 @@ let specs: [(String, CGFloat)] = [
 ]
 
 for (filename, px) in specs {
-    guard let img = renderAuraIcon(size: px) else {
+    guard let img = renderAuraNotchIcon(size: px) else {
         fputs("Failed to render \(filename)\n", stderr)
         exit(1)
     }

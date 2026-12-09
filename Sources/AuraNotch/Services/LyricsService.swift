@@ -115,7 +115,7 @@ final class LyricsService: ObservableObject {
 
         guard let url = comps?.url else { return nil }
         var request = URLRequest(url: url)
-        request.setValue("Aura/1.0 (macOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue("AuraNotch/1.0 (macOS)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 8
 
         do {
@@ -138,7 +138,7 @@ final class LyricsService: ObservableObject {
 
         guard let url = comps?.url else { return nil }
         var request = URLRequest(url: url)
-        request.setValue("Aura/1.0 (macOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue("AuraNotch/1.0 (macOS)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 8
 
         do {

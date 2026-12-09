@@ -2,7 +2,7 @@ import AppKit
 import Foundation
 
 @main
-struct AuraMain {
+struct AuraNotchMain {
     static func main() {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
@@ -69,10 +69,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Aura")
+            let image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "AuraNotch")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "Aura"
+            button.toolTip = "AuraNotch"
         }
 
         let menu = NSMenu()
@@ -151,7 +151,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: "Quit Aura", action: #selector(quitApp), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "Quit AuraNotch", action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
     }

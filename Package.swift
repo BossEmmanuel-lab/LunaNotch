@@ -2,17 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "Aura",
+    name: "AuraNotch",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "Aura", targets: ["Aura"])
+        .executable(name: "AuraNotch", targets: ["AuraNotch"])
     ],
     targets: [
         .executableTarget(
-            name: "Aura",
-            path: "Sources/Aura",
+            name: "AuraNotch",
+            path: "Sources/AuraNotch",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("SwiftUI"),

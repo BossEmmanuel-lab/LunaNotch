@@ -1,4 +1,4 @@
-name: Build Aura (macOS)
+name: Build AuraNotch (macOS)
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Build & Package Aura.app
+    name: Build & Package AuraNotch.app
     runs-on: macos-15
 
     steps:
@@ -33,46 +33,46 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-spm-
 
-      - name: Build Aura.app (Release)
+      - name: Build AuraNotch.app (Release)
         run: |
           chmod +x build-app.sh
           ./build-app.sh
 
-      - name: Package Aura.app (.dmg and .zip)
+      - name: Package AuraNotch.app (.dmg and .zip)
         run: |
-          # Build compressed .dmg installer with drag-to-Applications symlink and custom Aura volume icon
-          rm -rf dmg-staging Aura-temp.dmg Aura-macOS.dmg Aura-macOS.zip
+          # Build compressed .dmg installer with drag-to-Applications symlink and custom AuraNotch volume icon
+          rm -rf dmg-staging AuraNotch-temp.dmg AuraNotch-macOS.dmg AuraNotch-macOS.zip
           mkdir -p dmg-staging
-          cp -R Aura.app dmg-staging/
+          cp -R AuraNotch.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
           if [ -f "Assets/AppIcon.icns" ]; then
             cp "Assets/AppIcon.icns" dmg-staging/.VolumeIcon.icns
           fi
 
           # Create read-write DMG, set custom volume icon bit, then compress to UDZO
-          hdiutil create -volname "Aura" -srcfolder dmg-staging -ov -format UDRW Aura-temp.dmg
-          MOUNT_DIR=$(hdiutil attach -readwrite -noverify -noautoopen Aura-temp.dmg | awk '/\/Volumes\// {print substr($0, index($0, "/Volumes/"))}' | head -n 1)
+          hdiutil create -volname "AuraNotch" -srcfolder dmg-staging -ov -format UDRW AuraNotch-temp.dmg
+          MOUNT_DIR=$(hdiutil attach -readwrite -noverify -noautoopen AuraNotch-temp.dmg | awk '/\/Volumes\// {print substr($0, index($0, "/Volumes/"))}' | head -n 1)
           if [ -n "$MOUNT_DIR" ] && [ -f "$MOUNT_DIR/.VolumeIcon.icns" ]; then
             SetFile -a C "$MOUNT_DIR" || true
           fi
           if [ -n "$MOUNT_DIR" ]; then
             hdiutil detach "$MOUNT_DIR" -force || true
           fi
-          hdiutil convert Aura-temp.dmg -format UDZO -imagekey zlib-level=9 -o Aura-macOS.dmg
-          rm -rf dmg-staging Aura-temp.dmg
+          hdiutil convert AuraNotch-temp.dmg -format UDZO -imagekey zlib-level=9 -o AuraNotch-macOS.dmg
+          rm -rf dmg-staging AuraNotch-temp.dmg
 
           # Also create .zip archive
-          ditto -c -k --sequesterRsrc --keepParent Aura.app Aura-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent AuraNotch.app AuraNotch-macOS.zip
 
-          shasum -a 256 Aura-macOS.dmg Aura-macOS.zip > checksums.sha256
+          shasum -a 256 AuraNotch-macOS.dmg AuraNotch-macOS.zip > checksums.sha256
 
-      - name: Upload Aura.app artifacts
+      - name: Upload AuraNotch.app artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Aura-macOS
+          name: AuraNotch-macOS
           path: |
-            Aura-macOS.dmg
-            Aura-macOS.zip
+            AuraNotch-macOS.dmg
+            AuraNotch-macOS.zip
             checksums.sha256
           retention-days: 14
 
@@ -81,7 +81,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            Aura-macOS.dmg
-            Aura-macOS.zip
+            AuraNotch-macOS.dmg
+            AuraNotch-macOS.zip
             checksums.sha256
           generate_release_notes: true

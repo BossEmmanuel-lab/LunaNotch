@@ -97,7 +97,7 @@ final class LockScreenMorphState: ObservableObject {
     }
 }
 
-/// Unified single-window Lock Screen view with Aura's three-stage progression:
+/// Unified single-window Lock Screen view with AuraNotch's three-stage progression:
 ///
 /// 1. **Compact Liquid-Glass Music Box** anchored in the lower-center over the normal macOS Lock Screen.
 /// 2. **Centered Album Art Mode** (tap anywhere non-control on the music box):
@@ -106,7 +106,7 @@ final class LockScreenMorphState: ObservableObject {
 ///    - Background becomes the actual album art image, lightly blurred and darkened (preserving
 ///      macOS's native lock-screen clock at the top-center).
 /// 3. **Split-Screen Synced Lyrics Mode** (tap the large centered album art):
-///    - Background crossfades smoothly into Aura's animated Metal ambient backdrop (`AmbientBackdropView`).
+///    - Background crossfades smoothly into AuraNotch's animated Metal ambient backdrop (`AmbientBackdropView`).
 ///    - Album art slides left above the liquid-glass control box while synced karaoke lyrics glide in on the right.
 struct LockScreenMorphView: View {
     @ObservedObject var music: MusicController
@@ -123,7 +123,7 @@ struct LockScreenMorphView: View {
     private var hasTrack: Bool { music.track.source != .none }
     private var displayPosition: Double { morph.isScrubbing ? morph.scrubPosition : music.position }
 
-    /// Fluid spring tuned for Aura's upward bloom & tuck-back morph.
+    /// Fluid spring tuned for AuraNotch's upward bloom & tuck-back morph.
     private static let morphSpring = Animation.spring(response: 0.54, dampingFraction: 0.85, blendDuration: 0.12)
     private static let layoutSpring = Animation.spring(response: 0.52, dampingFraction: 0.85)
 
@@ -143,7 +143,7 @@ struct LockScreenMorphView: View {
                 if morph.isExpanded {
                     ZStack {
                         if morph.layoutMode == .splitLyrics {
-                            // Lyrics Mode: Aura's animated Metal ambient backdrop
+                            // Lyrics Mode: AuraNotch's animated Metal ambient backdrop
                             AmbientBackdropView(
                                 blurredBackdrop: music.blurredBackdrop,
                                 trackID: music.track.id
@@ -430,7 +430,7 @@ struct LockScreenMorphView: View {
     }
 
     /// Stage 2 (Lyrics Mode): Album art + Liquid Glass control box on the left, live synced lyrics on the right,
-    /// over Aura's animated Metal ambient backdrop.
+    /// over AuraNotch's animated Metal ambient backdrop.
     private func splitLyricsAmbientLayout(in size: CGSize, safeTop: CGFloat, isCompactHeight: Bool) -> some View {
         let artSize = min(
             max(min(size.width * 0.27, size.height * 0.42), 230),

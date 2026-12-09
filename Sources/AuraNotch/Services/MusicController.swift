@@ -11,8 +11,8 @@ final class MusicController: ObservableObject {
     @Published private(set) var blurredBackdrop: NSImage?
     @Published private(set) var accentColor: NSColor = NSColor(calibratedRed: 0.72, green: 0.78, blue: 0.96, alpha: 1)
 
-    private let workQueue = DispatchQueue(label: "com.aura.media", qos: .userInitiated)
-    private let artQueue = DispatchQueue(label: "com.aura.artwork", qos: .utility)
+    private let workQueue = DispatchQueue(label: "com.auranotch.media", qos: .userInitiated)
+    private let artQueue = DispatchQueue(label: "com.auranotch.artwork", qos: .utility)
 
     private var streamProcess: Process?
     private var streamBuffer = Data()
