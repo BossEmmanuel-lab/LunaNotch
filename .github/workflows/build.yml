@@ -1,0 +1,62 @@
+name: Build Aura (macOS)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Package Aura.app
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift & macOS toolchain versions
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Cache SwiftPM build directory
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: ${{ runner.os }}-spm-${{ hashFiles('Package.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Build Aura.app (Release)
+        run: |
+          chmod +x build-app.sh
+          ./build-app.sh
+
+      - name: Package Aura.app archive
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent Aura.app Aura-macOS.zip
+          shasum -a 256 Aura-macOS.zip > Aura-macOS.zip.sha256
+
+      - name: Upload Aura.app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aura-macOS
+          path: |
+            Aura-macOS.zip
+            Aura-macOS.zip.sha256
+          retention-days: 14
+
+      - name: Create GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Aura-macOS.zip
+            Aura-macOS.zip.sha256
+          generate_release_notes: true
