@@ -38,18 +38,29 @@ jobs:
           chmod +x build-app.sh
           ./build-app.sh
 
-      - name: Package Aura.app archive
+      - name: Package Aura.app (.dmg and .zip)
         run: |
-          ditto -c -k --sequesterRsrc --keepParent Aura.app Aura-macOS.zip
-          shasum -a 256 Aura-macOS.zip > Aura-macOS.zip.sha256
+          # Build compressed .dmg installer with drag-to-Applications symlink
+          rm -rf dmg-staging Aura-macOS.dmg Aura-macOS.zip
+          mkdir -p dmg-staging
+          cp -R Aura.app dmg-staging/
+          ln -s /Applications dmg-staging/Applications
+          hdiutil create -volname "Aura" -srcfolder dmg-staging -ov -format UDZO Aura-macOS.dmg
+          rm -rf dmg-staging
 
-      - name: Upload Aura.app artifact
+          # Also create .zip archive
+          ditto -c -k --sequesterRsrc --keepParent Aura.app Aura-macOS.zip
+
+          shasum -a 256 Aura-macOS.dmg Aura-macOS.zip > checksums.sha256
+
+      - name: Upload Aura.app artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Aura-macOS
           path: |
+            Aura-macOS.dmg
             Aura-macOS.zip
-            Aura-macOS.zip.sha256
+            checksums.sha256
           retention-days: 14
 
       - name: Create GitHub Release on version tag
@@ -57,6 +68,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            Aura-macOS.dmg
             Aura-macOS.zip
-            Aura-macOS.zip.sha256
+            checksums.sha256
           generate_release_notes: true
