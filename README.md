@@ -1,4 +1,8 @@
-# Aura
+<p align="center">
+  <img src="Assets/AppIcon.png" alt="Aura Logo" width="128" height="128" />
+</p>
+
+<h1 align="center">Aura</h1>
 
 Aura is a lightweight music companion for macOS. It adds a floating pill around your MacBook notch for quick music controls and system alerts, and it puts a clean glass music box right on your lock screen so you can pause, skip, scrub, or open a full ambient player with synced lyrics without unlocking your Mac.
 
