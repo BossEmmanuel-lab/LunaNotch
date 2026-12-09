@@ -40,13 +40,26 @@ jobs:
 
       - name: Package Aura.app (.dmg and .zip)
         run: |
-          # Build compressed .dmg installer with drag-to-Applications symlink
-          rm -rf dmg-staging Aura-macOS.dmg Aura-macOS.zip
+          # Build compressed .dmg installer with drag-to-Applications symlink and custom Aura volume icon
+          rm -rf dmg-staging Aura-temp.dmg Aura-macOS.dmg Aura-macOS.zip
           mkdir -p dmg-staging
           cp -R Aura.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
-          hdiutil create -volname "Aura" -srcfolder dmg-staging -ov -format UDZO Aura-macOS.dmg
-          rm -rf dmg-staging
+          if [ -f "Assets/AppIcon.icns" ]; then
+            cp "Assets/AppIcon.icns" dmg-staging/.VolumeIcon.icns
+          fi
+
+          # Create read-write DMG, set custom volume icon bit, then compress to UDZO
+          hdiutil create -volname "Aura" -srcfolder dmg-staging -ov -format UDRW Aura-temp.dmg
+          MOUNT_DIR=$(hdiutil attach -readwrite -noverify -noautoopen Aura-temp.dmg | awk '/\/Volumes\// {print substr($0, index($0, "/Volumes/"))}' | head -n 1)
+          if [ -n "$MOUNT_DIR" ] && [ -f "$MOUNT_DIR/.VolumeIcon.icns" ]; then
+            SetFile -a C "$MOUNT_DIR" || true
+          fi
+          if [ -n "$MOUNT_DIR" ]; then
+            hdiutil detach "$MOUNT_DIR" -force || true
+          fi
+          hdiutil convert Aura-temp.dmg -format UDZO -imagekey zlib-level=9 -o Aura-macOS.dmg
+          rm -rf dmg-staging Aura-temp.dmg
 
           # Also create .zip archive
           ditto -c -k --sequesterRsrc --keepParent Aura.app Aura-macOS.zip

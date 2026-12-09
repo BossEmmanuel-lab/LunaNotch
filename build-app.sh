@@ -60,4 +60,8 @@ cat > "$CONTENTS_DIR/Info.plist" <<'EOF'
 </plist>
 EOF
 
+# Ad-hoc code sign the bundle so Apple Silicon macOS never reports it as "damaged"
+codesign --force --deep --sign - "$APP_DIR"
+touch "$APP_DIR"
+
 echo "Built $APP_DIR successfully."

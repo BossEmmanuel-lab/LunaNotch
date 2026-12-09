@@ -31,7 +31,11 @@ You need a Mac running macOS 14 or newer. Aura works with YouTube Music, Spotify
 open Aura.app
 ```
 
-You can also grab a prebuilt copy from the GitHub Actions build artifacts or from the Releases page whenever a new version is tagged.
+You can also grab a prebuilt copy from the GitHub Actions build artifacts or from the Releases page whenever a new version is tagged. Because Aura is not notarized with a paid Apple Developer account, if macOS blocks it on first launch after dragging it into Applications, run this command once in Terminal and then open it normally.
+
+```bash
+xattr -cr /Applications/Aura.app
+```
 
 ## Permissions and privacy
 
