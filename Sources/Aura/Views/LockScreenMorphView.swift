@@ -1,19 +1,17 @@
 import AppKit
 import SwiftUI
 
-/// Real native Apple Liquid Glass (`NSGlassEffectView` with `.clear` style on macOS 26+),
-/// tuned for crystal-clear transparency over lock-screen wallpapers and album art.
+/// Real native Apple Liquid Glass (`NSGlassEffectView` with `.clear` style on macOS 26+,
+/// resolved dynamically so it compiles cleanly on macOS 15 SDK / GitHub Actions runners too),
+/// with a lightweight translucent `NSVisualEffectView` fallback for macOS 14–15.
 struct LiquidGlassCardBackdrop: NSViewRepresentable {
     var cornerRadius: CGFloat = 22
     var glassOpacity: CGFloat = 0.22
 
     func makeNSView(context: Context) -> NSView {
-        if #available(macOS 26.0, *) {
-            let glass = NSGlassEffectView()
-            glass.style = .clear
-            glass.cornerRadius = cornerRadius
-            glass.tintColor = nil
-            glass.alphaValue = glassOpacity
+        if let glassClass = NSClassFromString("NSGlassEffectView") as? NSView.Type {
+            let glass = glassClass.init()
+            applyGlassProperties(to: glass)
             return glass
         }
         let view = NSVisualEffectView()
@@ -29,11 +27,8 @@ struct LiquidGlassCardBackdrop: NSViewRepresentable {
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {
-        if #available(macOS 26.0, *), let glass = nsView as? NSGlassEffectView {
-            glass.style = .clear
-            glass.cornerRadius = cornerRadius
-            glass.tintColor = nil
-            glass.alphaValue = glassOpacity
+        if let glassClass = NSClassFromString("NSGlassEffectView"), nsView.isKind(of: glassClass) {
+            applyGlassProperties(to: nsView)
         } else if let view = nsView as? NSVisualEffectView {
             view.state = .active
             view.alphaValue = glassOpacity * 0.85
@@ -41,6 +36,20 @@ struct LiquidGlassCardBackdrop: NSViewRepresentable {
             view.layer?.cornerCurve = .continuous
             view.layer?.masksToBounds = true
         }
+    }
+
+    private func applyGlassProperties(to glass: NSView) {
+        // NSGlassEffectView.Style.clear == 1
+        if glass.responds(to: Selector(("setStyle:"))) {
+            glass.setValue(NSNumber(value: 1), forKey: "style")
+        }
+        if glass.responds(to: Selector(("setCornerRadius:"))) {
+            glass.setValue(NSNumber(value: Double(cornerRadius)), forKey: "cornerRadius")
+        }
+        if glass.responds(to: Selector(("setTintColor:"))) {
+            glass.setValue(nil, forKey: "tintColor")
+        }
+        glass.alphaValue = glassOpacity
     }
 }
 
