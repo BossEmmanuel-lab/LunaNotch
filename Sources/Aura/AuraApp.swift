@@ -19,12 +19,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var systemHUD: SystemHUDMonitor!
     private var islandManager: DynamicIslandManager!
     private var lockScreenOverlay: LockScreenOverlayController!
+    private var launchAtLogin: LaunchAtLoginManager!
     private var isIslandExpanded: Bool = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         musicController = MusicController()
         lyricsService = LyricsService()
         systemHUD = SystemHUDMonitor()
+        launchAtLogin = LaunchAtLoginManager()
+        launchAtLogin.syncOnStartup()
         lockScreenOverlay = LockScreenOverlayController(music: musicController, lyrics: lyricsService)
         lockScreenOverlay.onActiveStateChange = { [weak self] in
             self?.syncPowerMode()
@@ -122,6 +125,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         previewLockItem.target = self
         menu.addItem(previewLockItem)
 
+        let launchItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+        launchItem.target = self
+        launchItem.state = launchAtLogin.isEnabled ? .on : .off
+        menu.addItem(launchItem)
+
         menu.addItem(.separator())
 
         // Playback Controls
@@ -158,6 +166,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func toggleLockScreenPreview() {
         lockScreenOverlay.togglePreview()
+    }
+
+    @objc private func toggleLaunchAtLogin() {
+        launchAtLogin.isEnabled.toggle()
     }
 
     @objc private func playPause() {

@@ -24,7 +24,8 @@ let package = Package(
                 .linkedFramework("IOKit"),
                 .linkedFramework("IOBluetooth"),
                 .linkedFramework("Metal"),
-                .linkedFramework("MetalKit")
+                .linkedFramework("MetalKit"),
+                .linkedFramework("ServiceManagement")
             ]
         )
     ]
