@@ -2,30 +2,41 @@
 import PackageDescription
 
 let package = Package(
-    name: "AuraNotch",
+    name: "LunaNotch",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "AuraNotch", targets: ["AuraNotch"])
+        .executable(name: "LunaNotch", targets: ["LunaNotch"])
     ],
     targets: [
         .executableTarget(
-            name: "AuraNotch",
-            path: "Sources/AuraNotch",
+            name: "LunaNotch",
+            path: "Sources/LunaNotch",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("SwiftUI"),
                 .linkedFramework("Combine"),
                 .linkedFramework("CoreImage"),
                 .linkedFramework("CoreAudio"),
+                .linkedFramework("AudioToolbox"),
                 .linkedFramework("CoreWLAN"),
                 .linkedFramework("Network"),
                 .linkedFramework("IOKit"),
                 .linkedFramework("IOBluetooth"),
                 .linkedFramework("Metal"),
                 .linkedFramework("MetalKit"),
-                .linkedFramework("ServiceManagement")
+                .linkedFramework("ServiceManagement"),
+                .linkedFramework("WebKit"),
+                .linkedFramework("EventKit"),
+                .linkedFramework("AVFoundation"),
+                .linkedFramework("Vision"),
+                .linkedFramework("QuickLookUI"),
+                .linkedFramework("CoreLocation"),
+                .linkedFramework("PDFKit"),
+                .linkedFramework("Carbon"),
+                .linkedFramework("CoreText"),
+                .linkedFramework("OpenDirectory")
             ]
         )
     ]

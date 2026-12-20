@@ -6,3 +6,6 @@
 *.xcodeproj/
 *.xcworkspace/
 DerivedData/
+QuickShareHelper/target/
+.impeccable/
+.agents/

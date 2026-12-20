@@ -2,7 +2,7 @@ import AppKit
 import CoreGraphics
 import Foundation
 
-func renderAuraNotchIcon(size: CGFloat) -> CGImage? {
+func renderLunaNotchIcon(size: CGFloat) -> CGImage? {
     let width = Int(size)
     let height = Int(size)
     let colorSpace = CGColorSpaceCreateDeviceRGB()
@@ -59,7 +59,7 @@ func renderAuraNotchIcon(size: CGFloat) -> CGImage? {
         )
     }
 
-    // 3. Soft luminous ambient Aura glow behind the Dynamic Island pill (indigo -> cyan -> violet)
+    // 3. Soft luminous ambient LunaNotch glow behind the Dynamic Island pill (indigo -> cyan -> violet)
     let leftGlowColors = [
         CGColor(red: 0.36, green: 0.24, blue: 0.95, alpha: 0.58),
         CGColor(red: 0.22, green: 0.16, blue: 0.72, alpha: 0.22),
@@ -224,7 +224,7 @@ let specs: [(String, CGFloat)] = [
 ]
 
 for (filename, px) in specs {
-    guard let img = renderAuraNotchIcon(size: px) else {
+    guard let img = renderLunaNotchIcon(size: px) else {
         fputs("Failed to render \(filename)\n", stderr)
         exit(1)
     }

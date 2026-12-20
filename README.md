@@ -1,48 +1,64 @@
 <p align="center">
-  <img src="Assets/AppIcon.png" alt="AuraNotch Logo" width="128" height="128" />
+  <img src="Assets/AppIcon.png" alt="LunaNotch Logo" width="128" height="128" />
 </p>
 
-<h1 align="center">AuraNotch</h1>
+<h1 align="center">LunaNotch</h1>
 
-AuraNotch is a lightweight music companion for macOS. It adds a floating pill around your MacBook notch for quick music controls and system alerts, and it puts a clean glass music box right on your lock screen so you can pause, skip, scrub, or open a full ambient player with synced lyrics without unlocking your Mac.
+<p align="center">
+  An open-source macOS Dynamic Island, Lock Screen ambient player, and Quick Share hub — built natively in Swift with zero idle CPU overhead.
+</p>
 
-## What it does
+## Core Features
 
-When you are on your desktop, AuraNotch sits quietly at the top of your screen. Hover over the pill to see what is playing, skip tracks, drag files onto it to send them over AirDrop, or see quick popups when you plug in your charger or connect Bluetooth headphones.
+- **Dynamic Island Notch** — Hover or press `⌃⌥N` to control Apple Music, Spotify, YouTube Music, and system media, run a Focus Timer, manage a File Shelf with AirDrop & quick image conversion, or glance at charging and Bluetooth alerts.
+- **Lock Screen Music Box & Synced Lyrics** — Displays a glass music controller directly on the macOS lock screen without stealing password focus. Click to expand into a full-screen ambient player with a geometric serif clock and live synced lyrics.
+- **Native Quick Share** — Send and receive files with nearby Android and Windows devices right from the notch via the bundled Rust `lunanotch-quickshare` helper over private stdin/stdout (no localhost ports).
+- **Battery-First Power Governor** — Drops to 0 Hz when idle or asleep, automatically hides in fullscreen apps, and adapts to macOS Low Power Mode.
 
-When you lock your Mac, a transparent glass music box appears on top of your normal lock screen. You can control playback right from there without losing focus on your password box. Tap anywhere else on the music box and the album cover smoothly expands into a full screen ambient display with a geometric clock. Tap the large album cover to switch into live synced lyrics over a flowing background. Tap the close button in the top left corner whenever you want to collapse back to your normal lock screen.
+### Opt-In Extras (Disabled by Default)
 
-## What you need
+Enable anytime in **LunaNotch Settings** or the menu bar:
+- **Desktop Widgets** — Lightweight WebKit desktop widgets (Übersicht-compatible, zero Node.js, SHA-256 shell approval).
+- **Calendar & Reminders** — Upcoming EventKit schedule inside the notch.
+- **Camera Mirror** — Live-only preview inside the notch (never records).
+- **Hardware HUD Replacement** — Custom notch HUD for volume, brightness, and keyboard backlight.
+- **Desktop Mascots** — Optional screen pets and custom sprite packs.
 
-You need a Mac running macOS 14 or newer. AuraNotch works with YouTube Music, Spotify, Apple Music, and other system media players. If you have Homebrew installed, installing the optional media helper lets AuraNotch respond even faster to track changes across every player.
+## Requirements
 
-## How to build and run
+- macOS 14 (Sonoma) or newer
+- Works with Apple Music, Spotify, YouTube Music, and system media players
+- Optional: installing `media-control` via Homebrew enables faster track metadata across browsers and third-party players
 
-1. Clone this repository and open the folder in Terminal.
-2. Run the build script to compile the app bundle.
+## Download & Install
+
+Grab the latest `LunaNotch.dmg` from the [Releases](https://github.com/BossEmmanuel-lab/LunaNotch/releases) page and drag **LunaNotch.app** into `/Applications`.
+
+Because LunaNotch is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer account), run this once if macOS blocks first launch:
 
 ```bash
+xattr -cr /Applications/LunaNotch.app
+```
+
+## Build from Source
+
+Prerequisites: Xcode Command Line Tools (`swift`) and Rust (`cargo`) for the Quick Share helper.
+
+```bash
+git clone https://github.com/BossEmmanuel-lab/LunaNotch.git
+cd LunaNotch
 ./build-app.sh
+open LunaNotch.app
 ```
 
-3. Open the freshly built `AuraNotch.app` from the project folder or move it into your Applications folder.
+`build-app.sh` compiles the Swift release binary, builds `lunanotch-quickshare` from `QuickShareHelper/`, bundles `LunaNotch.app`, and ad-hoc signs it.
 
-```bash
-open AuraNotch.app
-```
+## Privacy & Permissions
 
-You can also grab a prebuilt copy from the GitHub Actions build artifacts or from the Releases page whenever a new version is tagged. Because AuraNotch is not notarized with a paid Apple Developer account, if macOS blocks it on first launch after dragging it into Applications, run this command once in Terminal and then open it normally.
+LunaNotch runs locally on your Mac with zero telemetry or tracking. It only accesses the network to fetch missing album artwork, look up synced lyrics, or check GitHub Releases when you click **Check for Updates…**.
 
-```bash
-xattr -cr /Applications/AuraNotch.app
-```
-
-## Permissions and privacy
-
-AuraNotch runs completely on your Mac. It only goes online to fetch album artwork when a player does not provide a clear image and to look up synced lyrics for the song currently playing. Nothing about your listening habits or system state is tracked or shared.
-
-To show clickable controls directly on top of the macOS lock screen, AuraNotch loads Apple's built in SkyLight window framework at runtime. Because of this, AuraNotch is distributed outside the Mac App Store.
+To render clickable controls on the macOS lock screen, LunaNotch loads Apple's built-in SkyLight framework at runtime, which is why it is distributed outside the Mac App Store. See [SECURITY.md](SECURITY.md) for details.
 
 ## License
 
-AuraNotch is released under the MIT License. See the LICENSE file for the full text.
+LunaNotch is open-source software released under the [MIT License](LICENSE).

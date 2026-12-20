@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-SAVER_NAME="AuraNotch"
+SAVER_NAME="LunaNotch"
 BUILD_SAVER="$SAVER_NAME.saver"
 INSTALL_DIR="$HOME/Library/Screen Savers"
 DEST_SAVER="$INSTALL_DIR/$BUILD_SAVER"
@@ -18,7 +18,7 @@ swiftc \
     -target arm64-apple-macos14.0 \
     -parse-as-library \
     -emit-library \
-    -module-name AuraNotchSaver \
+    -module-name LunaNotchSaver \
     -Xlinker -bundle \
     -framework AppKit \
     -framework SwiftUI \
@@ -26,13 +26,15 @@ swiftc \
     -framework Metal \
     -framework MetalKit \
     -framework ScreenSaver \
-    Sources/AuraNotch/Models/Track.swift \
-    Sources/AuraNotch/Services/LyricsService.swift \
-    Sources/AuraNotch/Views/AppleMusicMetalBackdrop.swift \
-    Sources/AuraNotch/Views/AmbientBackdropView.swift \
-    Sources/AuraNotch/Views/SerifClockView.swift \
-    Sources/AuraNotch/Views/SyncedLyricsView.swift \
-    ScreenSaver/AuraNotchScreenSaverView.swift \
+    -framework CoreText \
+    -framework OpenDirectory \
+    Sources/LunaNotch/Models/Track.swift \
+    Sources/LunaNotch/Services/LyricsService.swift \
+    Sources/LunaNotch/Views/AppleMusicMetalBackdrop.swift \
+    Sources/LunaNotch/Views/AmbientBackdropView.swift \
+    Sources/LunaNotch/Views/SerifClockView.swift \
+    Sources/LunaNotch/Views/SyncedLyricsView.swift \
+    ScreenSaver/LunaNotchScreenSaverView.swift \
     -o "$BUILD_SAVER/Contents/MacOS/$SAVER_NAME"
 
 cat > "$BUILD_SAVER/Contents/Info.plist" <<'EOF'
@@ -43,13 +45,13 @@ cat > "$BUILD_SAVER/Contents/Info.plist" <<'EOF'
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>AuraNotch</string>
+    <string>LunaNotch</string>
     <key>CFBundleIdentifier</key>
-    <string>com.custom.AuraNotch.saver</string>
+    <string>com.custom.LunaNotch.saver</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>AuraNotch</string>
+    <string>LunaNotch</string>
     <key>CFBundlePackageType</key>
     <string>BNDL</string>
     <key>CFBundleShortVersionString</key>
@@ -59,7 +61,7 @@ cat > "$BUILD_SAVER/Contents/Info.plist" <<'EOF'
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSPrincipalClass</key>
-    <string>AuraNotchScreenSaverView</string>
+    <string>LunaNotchScreenSaverView</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>

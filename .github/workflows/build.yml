@@ -1,4 +1,4 @@
-name: Build AuraNotch (macOS)
+name: Build LunaNotch (macOS)
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Build & Package AuraNotch.app
+    name: Build & Package LunaNotch.app
     runs-on: macos-15
 
     steps:
@@ -31,46 +31,55 @@ jobs:
           path: .build
           key: ${{ runner.os }}-${{ github.repository }}-spm-${{ hashFiles('Package.swift') }}
 
-      - name: Build AuraNotch.app (Release)
+      - name: Cache QuickShareHelper Cargo build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            QuickShareHelper/target
+          key: ${{ runner.os }}-${{ github.repository }}-cargo-${{ hashFiles('QuickShareHelper/Cargo.lock') }}
+
+      - name: Build LunaNotch.app (Release)
         run: |
           chmod +x build-app.sh
           ./build-app.sh
 
-      - name: Package AuraNotch.app (.dmg and .zip)
+      - name: Package LunaNotch.app (.dmg and .zip)
         run: |
-          # Build compressed .dmg installer with drag-to-Applications symlink and custom AuraNotch volume icon
-          rm -rf dmg-staging AuraNotch-temp.dmg AuraNotch-macOS.dmg AuraNotch-macOS.zip
+          # Build compressed .dmg installer with drag-to-Applications symlink and custom LunaNotch volume icon
+          rm -rf dmg-staging LunaNotch-temp.dmg LunaNotch.dmg LunaNotch.zip
           mkdir -p dmg-staging
-          cp -R AuraNotch.app dmg-staging/
+          cp -R LunaNotch.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
           if [ -f "Assets/AppIcon.icns" ]; then
             cp "Assets/AppIcon.icns" dmg-staging/.VolumeIcon.icns
           fi
 
           # Create read-write DMG, set custom volume icon bit, then compress to UDZO
-          hdiutil create -volname "AuraNotch" -srcfolder dmg-staging -ov -format UDRW AuraNotch-temp.dmg
-          MOUNT_DIR=$(hdiutil attach -readwrite -noverify -noautoopen AuraNotch-temp.dmg | awk '/\/Volumes\// {print substr($0, index($0, "/Volumes/"))}' | head -n 1)
+          hdiutil create -volname "LunaNotch" -srcfolder dmg-staging -ov -format UDRW LunaNotch-temp.dmg
+          MOUNT_DIR=$(hdiutil attach -readwrite -noverify -noautoopen LunaNotch-temp.dmg | awk '/\/Volumes\// {print substr($0, index($0, "/Volumes/"))}' | head -n 1)
           if [ -n "$MOUNT_DIR" ] && [ -f "$MOUNT_DIR/.VolumeIcon.icns" ]; then
             SetFile -a C "$MOUNT_DIR" || true
           fi
           if [ -n "$MOUNT_DIR" ]; then
             hdiutil detach "$MOUNT_DIR" -force || true
           fi
-          hdiutil convert AuraNotch-temp.dmg -format UDZO -imagekey zlib-level=9 -o AuraNotch-macOS.dmg
-          rm -rf dmg-staging AuraNotch-temp.dmg
+          hdiutil convert LunaNotch-temp.dmg -format UDZO -imagekey zlib-level=9 -o LunaNotch.dmg
+          rm -rf dmg-staging LunaNotch-temp.dmg
 
           # Also create .zip archive
-          ditto -c -k --sequesterRsrc --keepParent AuraNotch.app AuraNotch-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent LunaNotch.app LunaNotch.zip
 
-          shasum -a 256 AuraNotch-macOS.dmg AuraNotch-macOS.zip > checksums.sha256
+          shasum -a 256 LunaNotch.dmg LunaNotch.zip > checksums.sha256
 
-      - name: Upload AuraNotch.app artifacts
+      - name: Upload LunaNotch.app artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AuraNotch-macOS
+          name: LunaNotch
           path: |
-            AuraNotch-macOS.dmg
-            AuraNotch-macOS.zip
+            LunaNotch.dmg
+            LunaNotch.zip
             checksums.sha256
           retention-days: 14
 
@@ -79,7 +88,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            AuraNotch-macOS.dmg
-            AuraNotch-macOS.zip
+            LunaNotch.dmg
+            LunaNotch.zip
             checksums.sha256
           generate_release_notes: true
